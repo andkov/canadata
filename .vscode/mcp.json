@@ -1,0 +1,8 @@
+{
+  "servers": {
+    "maplestats": {
+      "type": "http",
+      "url": "https://mcp.maplestats.danielstats.io/mcp"
+    }
+  }
+}

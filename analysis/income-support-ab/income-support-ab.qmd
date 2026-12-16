@@ -1,0 +1,197 @@
+---
+title: "Income Support in Alberta"
+subtitle: "A first look at caseloads, the economy, and population"
+author: "Andriy Koval"
+date: last-modified
+format:
+  html:
+    page-layout: full
+    toc: true
+    toc-location: right
+    code-fold: show
+    theme: yeti
+    highlight-style: breeze
+    code-line-numbers: true
+    embed-resources: true
+    keep-md: false
+editor: visual
+editor_options:
+  chunk_output_type: console
+---
+
+# Mission
+
+How has Alberta's Income Support caseload changed, and how do those changes
+look alongside shifts in real GDP and population? This report starts with the
+monthly count, puts it in provincial context, then looks at the age, gender,
+and family-composition breakdowns of the latest published caseload. These
+are monitoring measures, not estimates of program effectiveness.
+
+This report also serves as a hands-on test of
+[maplestats-mcp](https://github.com/dsanchezp18/maplestats-mcp) by `dsanchezp18`.
+
+> **Provisional analysis:** The report reads caseload, real GDP, and population
+> from `data-private/derived/main-database.sqlite`. The bound manifest
+> validation report is missing, so the database build has not been verified
+> against the CACHE manifest. The demographic breakdowns come directly from
+> the pinned public CSV.
+
+```{r}
+#| code-summary: Reconciles working directory between execution modes
+#| include: false
+library(knitr)
+opts_knit$set(root.dir = "../../")
+```
+
+```{r}
+#| label: set_options
+#| include: false
+opts_chunk$set(echo = FALSE, message = FALSE, comment = NA,
+  fig.path = "figure-png-iso/", fig.width = 8.5, fig.height = 5.5)
+read_chunk("analysis/income-support-ab/income-support-ab.R")
+```
+
+```{r}
+#| label: load-packages
+#| include: false
+```
+
+```{r}
+#| label: load-sources
+#| include: false
+```
+
+```{r}
+#| label: declare-globals
+#| include: false
+```
+
+```{r}
+#| label: declare-functions
+#| include: false
+```
+
+```{r}
+#| label: load-data
+#| include: false
+```
+
+# Data Context
+
+See the [Data Primer](../data-primer-1/data-primer-1.html) for the full data
+reference. Alberta Assisted Living and Social Services publishes the
+[Income Support Caseload][alberta] series through Alberta Open Government.
+The project pinned the September 3, 2026 CSV release, which covers April 2005
+through June 2026. Ferry preserves the source file unchanged; Ellis selects
+the published Alberta total and, from April 2012, the four client-type counts.
+The age, gender, and family-composition detail shown here stays in the source
+CSV rather than in the current Ellis tables.
+
+A **case** counts a household, not an individual. A household may appear in
+multiple months, so adding monthly counts does not give the number of unique
+households served in a year. Statistics Canada supplies annual real GDP in
+millions of chained 2017 Canadian dollars ([Table 36-10-0222-01][gdp]) and
+quarterly all-ages population estimates in persons ([Table 17-10-0009-01][pop]).
+The [INPUT manifest](../../data-public/metadata/INPUT-manifest.md) documents
+the releases, source identifiers, and licences.
+
+```{r}
+#| label: data-context-tables
+```
+
+The July 2025 caseload, 2025 GDP, and July 1 population estimates illustrate
+the different reference periods. There are no person-level records.
+
+```{r}
+#| label: data-context-person
+```
+
+```{r}
+#| label: data-context-distributions
+```
+
+# Analysis
+
+## Monthly Caseload
+
+```{r}
+#| label: g1-data-prep
+#| include: false
+```
+
+```{r}
+#| label: g1
+#| fig-cap: "The caseload peaked at 62,193 households in January 2026 within the observed series. It stood at 59,116 in June 2026."
+```
+
+The total uses the publisher's legacy series through March 2012 and the
+published client-type total thereafter. The client-type breakdown begins in
+April 2012; earlier values are unavailable, not zero. The categories describe
+case classifications, not receipt of employment services.
+
+```{r}
+#| label: g11
+#| fig-cap: "The four published categories use the same vertical scale so readers can compare their levels as well as their trends."
+```
+
+## Caseload and Real GDP
+
+```{r}
+#| label: g2-data-prep
+#| include: false
+```
+
+Each year uses the average of its 12 monthly caseloads. The GDP comparison
+covers 2006–2025: 2005 and 2026 lack a full calendar year of caseload data.
+Setting both series to 100 in 2006 compares changes relative to the same
+starting year without putting cases and dollars on a shared raw scale.
+
+```{r}
+#| label: g2
+#| fig-cap: "Real GDP and the annual average caseload both fell from 2019 to 2020. Their movement over time is descriptive and does not establish that one drives the other."
+```
+
+## Adding Population Context
+
+For each complete comparison year, divide the average monthly caseload and
+real GDP by the average of the four quarterly population estimates, then
+rebase each series to 2006. Cases per 1,000 residents is a measure of caseload
+relative to population size. It divides households by people, so it is
+neither the percentage of residents receiving Income Support nor the share
+of Alberta households receiving it.
+
+For example, the average monthly caseload was slightly higher in 2025 than
+in 2019 (61,353 versus 60,864 households), but there were fewer cases relative
+to population (12.2 versus 14.0 per 1,000 residents). The total and the
+population-adjusted measure answer different questions.
+
+```{r}
+#| label: g21
+#| fig-cap: "Dividing by population gives a different comparison: both measures are now relative to Alberta's population size, rather than provincial totals."
+```
+
+## Age, Gender, and Family Composition
+
+The June 2026 snapshot shows three separate breakdowns of the same 59,116
+cases. About 69% were classified as “Single” in the publisher's
+family-composition breakdown. The chart groups some of the publisher's age
+bands for readability; the resulting bands cover different numbers of years.
+
+```{r}
+#| label: g22-data-prep
+#| include: false
+```
+
+```{r}
+#| label: g22
+#| fig-cap: "Each panel shows the share of the June 2026 caseload, not the share of the corresponding Alberta population group receiving Income Support."
+```
+
+The source provides separate breakdowns, not combinations such as age by
+gender. The all-ages population series cannot support group-specific rates,
+and a large group's share of cases does not tell us whether its likelihood
+of receiving support is higher or lower.
+
+[alberta]: https://open.alberta.ca/opendata/income-support-caseload-alberta
+[gdp]: https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3610022201
+[pop]: https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1710000901

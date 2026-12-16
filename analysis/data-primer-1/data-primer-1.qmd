@@ -1,0 +1,133 @@
+---
+title: "Data Primer — Alberta Income Support and Context"
+subtitle: "Source provenance, table structure, and comparison limits"
+author: "Analysis Team"
+date: last-modified
+format:
+  html:
+    page-layout: full
+    toc: true
+    toc-location: right
+    code-fold: show
+    theme: yeti
+    highlight-style: breeze
+    code-line-numbers: true
+    self-contained: true
+    embed-resources: true
+    keep-md: false
+editor: visual
+editor_options:
+  chunk_output_type: console
+---
+
+# Purpose
+
+This draft documents the Alberta Income Support caseload data and the Alberta
+GDP and population series proposed as context for its initial analysis. It
+traces their published sources through the project’s Ferry and Ellis pipeline
+lanes and describes what the resulting tables can support.
+
+> **Data status:** The configured validation report
+> (`data-private/derived/manifest-validation/validation-report.md`) was not
+> present when this draft was started. The table descriptions below are based
+> on project documentation; the current database output identity and its match
+> to the CACHE manifest are unverified. Do not treat these tables as
+> analysis-ready until the handoff is verified.
+
+# Data Sources and Provenance
+
+The Income Support source is Alberta’s published [Income Support
+Caseload](https://open.alberta.ca/opendata/income-support-caseload-alberta).
+The input manifest identifies the selected CSV resource as
+`4f97a3ae-1b3a-48e9-a96f-f65c58526e07`, covering April 2005 through June 2026.
+The source reports monthly provincial counts; a case is a household, not an
+individual.
+
+The context series come from Statistics Canada: annual real GDP from
+[Table 36-10-0222-01](https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3610022201)
+and quarterly population estimates from
+[Table 17-10-0009-01](https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1710000901).
+The input manifest records the selected GDP vector as `v62788314` and the
+population vector as `v15`.
+
+The documented pipeline preserves source snapshots in `data-private/raw/`
+through Ferry, then applies selection and validation in Ellis before storing
+the analysis tables in `data-private/derived/main-database.sqlite`. See the
+[input manifest](../../data-public/metadata/INPUT-manifest.md), [pipeline
+specification](../../manipulation/pipeline-project-spec.md), and
+[CACHE manifest](../../data-public/metadata/CACHE-manifest.md) for documented
+details.
+
+# Data Assets
+
+The CACHE manifest documents these three tables:
+
+| Table | Documented row unit | Documented coverage | Measure |
+| --- | --- | --- | --- |
+| `alberta_income_support_monthly` | Alberta reference month | April 2005–June 2026 | Income Support households and client-type counts |
+| `alberta_real_gdp_annual` | Calendar year | 2005–2025 | Expenditure-based real GDP, millions of chained 2017 CAD |
+| `alberta_population_quarterly` | Calendar quarter | January 2005–October 2026 | Population estimates, persons of all ages |
+
+These are documented characteristics, not an independent verification of the
+current database. Update this inventory from the database only after the
+configured validation report confirms both the dataset identity and manifest
+fingerprint.
+
+# Table Structure and Variables
+
+## Income Support Caseload
+
+The documented grain is one row per month for Alberta as a whole. The
+`total_cases` series is the published provincial total. Four client-type
+counts are documented from April 2012 onward: `bfe_cases`,
+`etw_working_cases`, `etw_available_cases`, and `etw_unavailable_cases`.
+Earlier client-type values are unavailable in the source snapshot and are
+stored as missing, not zero.
+
+The source distinguishes client types; these categories do not establish that
+cases received employment services. Monthly counts are caseload snapshots and
+must not be summed to estimate unique households served over a year.
+
+## Real GDP
+
+The documented table has one row per year and a single real GDP measure,
+`real_gdp_millions_2017_cad`. Its source unit is millions of chained 2017
+Canadian dollars.
+
+## Population
+
+The documented table has one row per quarter and the measure
+`population_persons`, an estimate for Alberta residents of all ages. It is a
+point-in-time population stock, not a count of households.
+
+# Grain and Comparability
+
+Before describing current row counts or showing database examples, verify the
+output identities against the validation report bound in
+`manipulation/pipeline-validation.dcf`. The manifest documents monthly,
+annual, and quarterly grains; preserve those frequencies unless an analysis
+explicitly aggregates to a shared period.
+
+Income Support cases count households, while population counts persons. A
+calculation such as cases per 1,000 residents is a comparison of two measures
+with different units; it is not the share of people receiving Income Support.
+GDP is annual and population is quarterly, so align reference periods
+deliberately and describe any aggregation or carry-forward choices.
+
+# Program Scope and Limitations
+
+This analysis covers Alberta’s provincial Income Support caseload. It does not
+include AISH as a separate caseload series, regional breakdowns, or other
+provinces. Cross-province social-assistance series should remain separate
+because eligibility, disability-program treatment, and reporting periods may
+differ.
+
+# References
+
+- [Alberta Open Government: Income Support Caseload](https://open.alberta.ca/opendata/income-support-caseload-alberta)
+- [Statistics Canada Table 36-10-0222-01](https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3610022201)
+- [Statistics Canada Table 17-10-0009-01](https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1710000901)
+- [Input manifest](../../data-public/metadata/INPUT-manifest.md)
+- [CACHE manifest](../../data-public/metadata/CACHE-manifest.md)
+- [Pipeline project specification](../../manipulation/pipeline-project-spec.md)
+- [Project glossary](../../ai/project/glossary.md)

@@ -1,0 +1,50 @@
+default:
+  project_name: "canadata-dev"
+  
+  # AI Support Configuration
+  ai_support:
+    personas_dir: "./ai/personas/"
+    memory_dir: "./ai/memory/"
+    default_persona: "default"
+    context_components:
+      - "mission"
+      - "method"
+      - "glossary"
+    memory_enabled: true
+  
+  database:
+    income_support:
+      main: "data-private/derived/main-database.sqlite"
+
+  income_support:
+    source_url: "https://open.alberta.ca/dataset/e1ec585f-3f52-40f2-a022-5a38ea3397e5/resource/4f97a3ae-1b3a-48e9-a96f-f65c58526e07/download/is-aggregated-data-april-2005-jun-2026.csv?download=1"
+    source_md5: "821b8a77db00f78deef0308efd139204"
+    snapshot_path: "data-private/raw/income-support-caseload-2026-06.csv"
+    first_month: "2005-04-01"
+    first_client_type_month: "2012-04-01"
+    last_month: "2026-06-01"
+
+  alberta_context:
+    gdp:
+      source_url: "https://www150.statcan.gc.ca/n1/tbl/csv/36100222-eng.zip"
+      source_md5: "f906c01b3ad58f5eb9eaa038eef80b57"
+      snapshot_path: "data-private/raw/statcan-36100222-2026-11-05.zip"
+      csv_member: "36100222.csv"
+      first_period: "2005"
+      last_period: "2025"
+    population:
+      source_url: "https://www150.statcan.gc.ca/n1/tbl/csv/17100009-eng.zip"
+      source_md5: "035ce591b2dacc65bee1ab66f50a3cdf"
+      snapshot_path: "data-private/raw/statcan-17100009-2026-12-16.zip"
+      csv_member: "17100009.csv"
+      first_period: "2005-01-01"
+      last_period: "2026-10-01"
+
+  # Basic project configuration
+  directories:
+    ai: "./ai/"
+    data_private: "./data-private/"
+    data_public: "./data-public/"
+    analysis: "./analysis/"
+    derived: "./data-private/derived/"
+    raw: "./data-private/raw/"

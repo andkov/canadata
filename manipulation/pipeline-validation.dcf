@@ -1,0 +1,23 @@
+target_type: sqlite
+database_label: canadata-dev SQLite
+target_path: data-private/derived/main-database.sqlite
+target_object: alberta_income_support_monthly
+target_label: Alberta Income Support Monthly
+manifest_path: data-public/metadata/CACHE-manifest.md
+dataset_identity_query: SELECT build_id FROM alberta_income_support_monthly_build
+
+target_type: sqlite
+database_label: canadata-dev SQLite
+target_path: data-private/derived/main-database.sqlite
+target_object: alberta_real_gdp_annual
+target_label: Alberta Real GDP Annual
+manifest_path: data-public/metadata/CACHE-manifest.md
+dataset_identity_query: SELECT build_id FROM alberta_context_build
+
+target_type: sqlite
+database_label: canadata-dev SQLite
+target_path: data-private/derived/main-database.sqlite
+target_object: alberta_population_quarterly
+target_label: Alberta Population Quarterly
+manifest_path: data-public/metadata/CACHE-manifest.md
+dataset_identity_query: SELECT build_id FROM alberta_context_build

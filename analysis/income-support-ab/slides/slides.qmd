@@ -1,0 +1,164 @@
+---
+title: "Income Support in Alberta"
+subtitle: "A hands-on MapleStats example"
+author: "Andriy Koval"
+format:
+  revealjs:
+    theme: [default, deck.scss]
+    width: 1440
+    height: 900
+    center: false
+    slide-number: c/t
+    transition: none
+    incremental: false
+    embed-resources: true
+---
+
+## MapleStats helps find official Canadian data {#maplestats}
+
+<!-- Render ../income-support-ab.qmd first to regenerate the five PNGs in ../prints. -->
+
+[MAPLESTATS MCP / HANDS-ON TEST]{.eyebrow}
+
+This deck accompanies a hands-on test of
+[maplestats-mcp](https://github.com/dsanchezp18/maplestats-mcp), developed by
+**dsanchezp18**.
+
+The applied question: **How has Alberta's Income Support caseload changed,
+and what does the picture look like alongside real GDP and population?**
+
+::: notes
+Credit dsanchezp18 for MapleStats MCP. This is a practical example of using
+official Canadian data to put a provincial program series in context.
+MapleStats is not the publisher of the underlying data.
+:::
+
+## The caseload counts households, not people {#applied-example}
+
+[APPLIED EXAMPLE / ALBERTA]{.eyebrow}
+
+- **Alberta Open Government:** Monthly Income Support caseload, April 2005
+  to June 2026. A household may appear in multiple months.
+- **Statistics Canada:** Annual real GDP and quarterly population estimates.
+  The annual comparisons use complete years, 2006 to 2025.
+- **Interpretation:** These comparisons describe trends. They do not measure
+  whether Income Support is effective.
+
+::: {.takeaway}
+[Companion report](../income-support-ab.html) ·
+[Alberta caseload source](https://open.alberta.ca/opendata/income-support-caseload-alberta) ·
+Statistics Canada [GDP](https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3610022201)
+and [population](https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1710000901)
+:::
+
+::: notes
+The provincial series counts households receiving support in each month, not
+unique households served over the year. The report reads the provincial
+total, GDP, and population from local SQLite tables whose build is still
+provisional. The June demographic breakdowns come from the pinned Alberta
+CSV. Explain that doubling up the sources provides context, not a way to
+attribute changes to the program.
+:::
+
+## The caseload peaked in January 2026 {#g1}
+
+:::: {.graph-layout}
+::: {.chart}
+[![Monthly Alberta household caseload from April 2005 to June 2026, reaching its highest point in January 2026.](../prints/g1_caseload.png)]{.chart-image}
+:::
+
+::: {.reading-note}
+**62,193 households** in January 2026, the highest monthly count in the series.
+
+By June 2026, the count was **59,116**.
+:::
+::::
+
+::: notes
+Start with the unadjusted count. The line shows the number of cases in each
+month, not entries into or exits from the program. The peak and the June
+count describe the observed series, not the reasons it moved.
+:::
+
+## Caseload trends differ by client type {#g11}
+
+:::: {.graph-layout}
+::: {.chart}
+[![Four monthly caseload panels for Barriers to Full Employment and the three Expected to Work categories, shown on one shared scale.](../prints/g11_client_type.png)]{.chart-image}
+:::
+
+::: {.reading-note}
+Read all four panels on the **same vertical scale**.
+
+The breakdown starts in April 2012. Earlier values are unavailable, not zero.
+:::
+::::
+
+::: notes
+Use the panel labels to identify the four categories. The shared scale lets
+the audience compare their levels as well as their changes. These are
+administrative classifications, not evidence that someone received an
+employment service.
+:::
+
+## Both caseload and real GDP fell from 2019 to 2020 {#g2}
+
+:::: {.graph-layout}
+::: {.chart}
+[![Indexed annual average caseload and real GDP from 2006 to 2025, both falling from 2019 to 2020.](../prints/g2_gdp.png)]{.chart-image}
+:::
+
+::: {.reading-note}
+Both lines start at **100 in 2006**. The index compares relative changes,
+not households with dollars.
+:::
+::::
+
+::: notes
+Each year uses the average of its 12 monthly caseloads. Indexing the series
+makes movements comparable despite the different units. Their shared decline
+in 2020 does not show that one caused the other.
+:::
+
+## The 2025 caseload was lower relative to population than in 2019 {#g21}
+
+:::: {.graph-layout}
+::: {.chart}
+[![Indexed cases per 1,000 residents and real GDP per resident from 2006 to 2025, both rebased to 2006.](../prints/g21_population.png)]{.chart-image}
+:::
+
+::: {.reading-note}
+**12.2** cases per 1,000 residents in 2025, down from **14.0** in 2019.
+
+This is a ratio of households to people, not a participation rate.
+:::
+::::
+
+::: notes
+The average monthly caseload was slightly higher in 2025 than in 2019, but
+Alberta's population also grew. Dividing by the average of the four
+quarterly population estimates changes that comparison. The graph shows the
+two ratios as indices; the side note gives the caseload ratio in its
+original units.
+:::
+
+## About 69% of June cases were classified as Single {#g22}
+
+:::: {.graph-layout}
+::: {.chart}
+[![June 2026 shares of all Income Support cases by age group, client gender, and family composition; Single is the largest family category at about 69 percent.](../prints/g22_caseload_composition.png)]{.chart-image}
+:::
+
+::: {.reading-note}
+Each panel describes the **same 59,116 cases** in a different way.
+
+These are shares of cases, not rates for Alberta population groups.
+:::
+::::
+
+::: notes
+The publisher's family label is Single. The age bands have different widths,
+and the three breakdowns are separate: they do not show combinations such
+as age by gender. A group's share of cases does not establish how likely
+its members are to receive support.
+:::
